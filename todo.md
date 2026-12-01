@@ -1,13 +1,13 @@
 # BrowseLoom Backlog
 
-本清单只记录当前商店版尚未完成、且与标签页/会话/稍后再看/本地书签单一用途直接相关的工作。已经交付的历史功能见 `CHANGELOG.md`，产品长期约束见 `PRODUCT.md` 和 `AGENTS.md`。
+本清单记录与标签页、网页合集、稍后阅读和浏览器原生书签相关的待办。版本变化见 [版本记录](CHANGELOG.zh-CN.md)。
 
-## 发布前
+## 每版发布前核对
 
 - [ ] 使用 Chrome for Testing 运行 `npm run test:browser`，完成新标签页、Side Panel、书签导入、稍后再看物理删除/撤销、当前窗口会话和多窗口会话的真实扩展回归。
 - [ ] 在 Chrome Web Store 后台补齐英文、简体中文商店描述和隐私披露。
-- [ ] 使用干净 Chrome 116+ 配置文件加载 `dist/browse-loom-chrome-1.1.0.zip` 解压内容并做一次发布 smoke test。
-- [ ] 人工检查截图与当前 14 套主题、书签工作区、Side Panel 标签中心一致，不再出现已移除的 Tools 工作台。
+- [ ] 使用干净的 Chrome 116+ 配置文件加载本次 Chrome 发布包的解压内容，验证新标签页、原生书签和侧边栏。
+- [ ] 提交商店审核前，按[商店资料清单](STORE_LISTING.md)核对待发布包与中英文截图，再逐项检查商店预览。
 
 ## 可靠性
 

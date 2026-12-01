@@ -4,6 +4,15 @@ English · [简体中文](./CHANGELOG.zh-CN.md)
 
 All notable changes to BrowseLoom are tracked here.
 
+## 1.2.1 - 2026-12-01
+
+### Changed
+
+- The bookmark folder tree now distinguishes open folders and shows folder depth with color. In **Settings → Appearance → Bookmark folder icons**, choose solid or outline icons and one of four palettes.
+- The current folder path, sort order, and grid/list controls share one toolbar. Search results still show a separate heading and item count.
+- Bookmarks can show a cached website icon when Chrome returns its generic globe. Buttons stay in place as the pointer moves across them.
+- Updated the English and Simplified Chinese READMEs and store descriptions, screenshots and promotional tiles to show the current interface.
+
 ## 1.2.0 - 2026-10-28
 
 ### Changed

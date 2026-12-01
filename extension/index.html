@@ -319,6 +319,38 @@ Results still use your browser's default search.</p>
               <div class="settings-field-label" data-i18n="themeLabel">Theme</div>
               <div class="settings-field-control" id="settingsThemeSlot"></div>
             </div>
+            <div class="settings-field folder-appearance">
+              <svg width="0" height="0" class="folder-icon-defs" aria-hidden="true"><defs><path id="folderChoiceIcon" d="M3 7V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 8h18"/></defs></svg>
+              <div class="folder-appearance-heading">
+                <div class="settings-field-label" data-i18n="bookmarkFolderIcons">Bookmark folder icons</div>
+                <div class="folder-style-picker" role="group" data-i18n-aria-label="folderIconStyle" aria-label="Style">
+                  <label><input type="radio" name="folderIconStyle" value="outline">
+                    <svg class="folder-sample-outline" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><span data-i18n="folderOutline">Outline</span>
+                  </label>
+                  <label><input type="radio" name="folderIconStyle" value="solid" checked>
+                    <svg class="folder-sample-solid" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><span data-i18n="folderSolid">Solid</span>
+                  </label>
+                </div>
+              </div>
+              <div class="folder-palette-picker" role="group" data-i18n-aria-label="folderPalette" aria-label="Palette">
+                <label data-folder-palette="woodland"><input type="radio" name="folderPalette" value="woodland" checked>
+                  <span class="folder-icon-preview"><svg data-color-level="1" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><svg data-color-level="2" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><svg data-color-level="3" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg></span>
+                  <span data-i18n="folderWoodland">Woodland</span>
+                </label>
+                <label data-folder-palette="coast"><input type="radio" name="folderPalette" value="coast">
+                  <span class="folder-icon-preview"><svg data-color-level="1" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><svg data-color-level="2" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><svg data-color-level="3" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg></span>
+                  <span data-i18n="folderCoast">Coast</span>
+                </label>
+                <label data-folder-palette="autumn"><input type="radio" name="folderPalette" value="autumn">
+                  <span class="folder-icon-preview"><svg data-color-level="1" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><svg data-color-level="2" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><svg data-color-level="3" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg></span>
+                  <span data-i18n="folderAutumn">Autumn</span>
+                </label>
+                <label data-folder-palette="mono"><input type="radio" name="folderPalette" value="mono">
+                  <span class="folder-icon-preview"><svg data-color-level="1" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><svg data-color-level="2" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg><svg data-color-level="3" viewBox="0 0 24 24" aria-hidden="true"><use href="#folderChoiceIcon"/></svg></span>
+                  <span data-i18n="folderMono">Monochrome</span>
+                </label>
+              </div>
+            </div>
             <div class="settings-field">
               <div class="settings-field-label" id="backgroundPickerLabel" data-wallpaper-copy="systemBackgrounds">Built-in backgrounds</div>
               <div class="background-options" role="radiogroup" aria-labelledby="backgroundPickerLabel">
@@ -598,13 +630,10 @@ Recipient: icons.duckduckgo.com</p>
         <button type="button" data-native-action="export" data-bookmark-copy="export">Export old bookmarks</button>
       </details>
     </aside>
-    <main class="bookmark-main native-main" id="bookmarkMain">
+    <main class="bookmark-main native-main" id="bookmarkMain" tabindex="-1">
       <div class="native-panel-topline">
         <nav class="native-breadcrumbs" id="nativeBreadcrumbs" aria-label="Location"></nav>
         <div class="native-management"><button type="button" data-native-action="manager" data-bookmark-copy="manager">Manage in browser</button><button type="button" data-native-action="refresh" data-bookmark-copy="refresh">Refresh</button></div>
-      </div>
-      <div class="native-heading-row">
-      <div class="native-content-heading"><h1 id="nativeFolderTitle" tabindex="-1">Browser bookmarks</h1><span id="nativeItemCount"></span></div>
       <div class="native-folder-tools" id="nativeFolderTools" hidden>
         <button type="button" data-native-action="context" aria-label="Bookmark actions">…</button>
         <label><span data-bookmark-copy="sort">Display order</span>
@@ -616,6 +645,7 @@ Recipient: icons.duckduckgo.com</p>
         </div>
       </div>
       </div>
+      <div class="native-content-heading" id="nativeSearchHeading" hidden><h1 data-bookmark-copy="results">Search results</h1><span id="nativeItemCount"></span></div>
       <div class="bookmark-grid native-grid" id="bookmarkGrid" hidden></div>
       <div class="bookmark-list native-list" id="bookmarkList" hidden></div>
       <div class="bookmark-empty" id="bookmarkEmpty"></div>

@@ -71,7 +71,7 @@ export async function testNativeBookmarksBrowser(page, openPeer, downloadDirecto
     // Clicking the selected folder name toggles its subtree without changing the content.
     await page.evaluate(`document.querySelector('#bookmarkLibraryNav [data-native-folder="${fixture.folder.id}"]').click()`);
     assert.equal(await page.evaluate(`document.querySelector('#bookmarkLibraryNav [data-native-folder="${fixture.child.id}"]') === null`), true);
-    assert.equal(await page.evaluate(`document.querySelector('#nativeFolderTitle').textContent`), '工作资料');
+    assert.equal(await page.evaluate(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent`), '工作资料');
     await peer.evaluate(`chrome.bookmarks.update('${fixture.first.id}', { title: 'GitHub 项目更新' })`);
     await page.waitFor(`document.querySelector('[data-native-id="${fixture.first.id}"] strong')?.textContent === 'GitHub 项目更新'`);
     assert.equal(await page.evaluate(`document.querySelector('#bookmarkLibraryNav [data-native-folder="${fixture.folder.id}"]').getAttribute('aria-expanded')`), 'false', 'refresh keeps the user-collapsed subtree closed');
@@ -79,11 +79,15 @@ export async function testNativeBookmarksBrowser(page, openPeer, downloadDirecto
     assert.equal(await page.evaluate(`document.querySelector('#bookmarkLibraryNav [data-native-folder="${fixture.child.id}"]') !== null`), true);
     assert.equal(await page.evaluate(`document.querySelector('#bookmarkLibraryNav [data-native-folder="${fixture.folder.id}"]').getAttribute('aria-expanded')`), 'true');
 
+    // The unvisited GitHub fixture gets Chromium's successful generic globe.
+    const cachedIcon = 'data:image/png;base64,' + iconBytes.toString('base64');
+    await page.evaluate(`localStorage.setItem('favicon:github.com', JSON.stringify({ data: ${JSON.stringify(cachedIcon)}, ts: Date.now() }))`);
     const localIconBookmark = await peer.evaluate(`chrome.bookmarks.create({ parentId: '${fixture.folder.id}', title: 'Local icon fixture', url: ${JSON.stringify(iconPageUrl)} }).then(node => node.id)`);
     await page.waitFor(`document.querySelector('[data-native-id="${localIconBookmark}"] img[data-native-favicon]')`);
     await page.evaluate(`document.querySelector('[data-native-id="${localIconBookmark}"] img').loading = 'eager'`);
     await page.waitFor(`document.querySelector('[data-native-id="${localIconBookmark}"] img[data-native-favicon]')?.naturalWidth > 0`);
     assert.equal(await page.evaluate(`new URL(document.querySelector('[data-native-id="${localIconBookmark}"] img').src).pathname`), '/_favicon/', 'bookmark icons use the internal browser endpoint');
+    await page.waitFor(`document.querySelector('[data-native-id="${fixture.first.id}"] img')?.src === ${JSON.stringify(cachedIcon)}`);
     assert.equal(iconRequests.some(url => url.startsWith('https://icons.duckduckgo.com/')), false, 'external icon service remains off');
     await peer.evaluate(`chrome.bookmarks.remove('${localIconBookmark}')`);
     await page.waitFor(`document.querySelectorAll('#bookmarkGrid .native-item').length === 4`);
@@ -120,7 +124,7 @@ export async function testNativeBookmarksBrowser(page, openPeer, downloadDirecto
     await page.waitFor(`document.querySelectorAll('#bookmarkList .native-item').length === 2`);
     assert.equal(await page.evaluate(`document.querySelectorAll('#bookmarkList .native-item-path').length`), 2);
     await page.evaluate(`document.querySelector('#bookmarkList [data-native-id="${fixture.duplicate.id}"] [data-native-folder]').click()`);
-    assert.equal(await page.evaluate(`document.querySelector('#nativeFolderTitle').textContent`), '开发文档');
+    assert.equal(await page.evaluate(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent`), '开发文档');
     assert.equal(await page.evaluate(`document.querySelector('#bookmarkSearch').value`), '');
     await page.evaluate(`SuperTabOutBookmarkSearch.setQuery('Deep documentation')`);
     await page.evaluate(`document.querySelector('#bookmarkList .native-item-path button').click()`);
@@ -155,7 +159,7 @@ export async function testNativeBookmarksBrowser(page, openPeer, downloadDirecto
     await page.waitFor(`document.querySelector('#bookmarkGrid .native-item')?.dataset.nativeId === '${fixture.first.id}'`);
     await page.evaluate(`document.querySelector('#bookmarkGrid [data-native-folder="${fixture.empty.id}"]').click()`);
     await peer.evaluate(`chrome.bookmarks.remove('${fixture.empty.id}')`);
-    await page.waitFor(`document.querySelector('#nativeFolderTitle').textContent === '工作资料'`);
+    await page.waitFor(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent === '工作资料'`);
     assert.match(await page.evaluate(`document.querySelector('#nativeStatus').textContent`), /no longer available/);
 
     // View preferences survive reload; neither viewing nor sorting alters either bookmark store.
@@ -169,7 +173,7 @@ export async function testNativeBookmarksBrowser(page, openPeer, downloadDirecto
     await page.waitFor(`chrome.storage.local.get('nativeBookmarkPreferences').then(d=>d.nativeBookmarkPreferences?.sort==='title' && d.nativeBookmarkPreferences?.lastFolderId==='${fixture.folder.id}')`);
     await page.navigate(await page.evaluate('location.href'));
     await page.evaluate(`document.querySelector('[data-workspace-switch="bookmarks"]').click()`);
-    await page.waitFor(`document.querySelector('#nativeFolderTitle').textContent === '工作资料'`);
+    await page.waitFor(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent === '工作资料'`);
     assert.equal(await page.evaluate(`document.querySelector('[data-bookmark-view="list"]').getAttribute('aria-pressed')`), 'true');
     assert.deepEqual(await page.evaluate(`chrome.bookmarks.getTree()`), nativeBefore);
     assert.deepEqual(await page.evaluate(`chrome.storage.local.get('bookmarkLibrary').then(data => data.bookmarkLibrary)`), fixture.legacy);
@@ -181,15 +185,15 @@ export async function testNativeBookmarksBrowser(page, openPeer, downloadDirecto
     await page.waitFor(`chrome.storage.local.get('nativeBookmarkPreferences').then(d=>d.nativeBookmarkPreferences?.startupMode==='root')`);
     const startupPeer = await openPeer();
     try {
-      await startupPeer.waitFor(`document.querySelector('#nativeFolderTitle').textContent === ${JSON.stringify(fixture.parent.title)}`);
+      await startupPeer.waitFor(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent === ${JSON.stringify(fixture.parent.title)}`);
       assert.equal(await startupPeer.evaluate(`document.querySelector('#bookmarkLibraryNav [data-native-folder="${fixture.parent.id}"]').getAttribute('aria-current')`),'page');
     } finally { startupPeer.close(); }
-    assert.equal(await page.evaluate(`document.querySelector('#nativeFolderTitle').textContent`),'工作资料');
+    assert.equal(await page.evaluate(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent`),'工作资料');
     await page.evaluate(`document.querySelector('#nativeStartupMode').value='last'; document.querySelector('#nativeStartupMode').dispatchEvent(new Event('change'))`);
     await page.waitFor(`chrome.storage.local.get('nativeBookmarkPreferences').then(d=>d.nativeBookmarkPreferences?.startupMode==='last')`);
     const restoredPeer = await openPeer();
     try {
-      await restoredPeer.waitFor(`document.querySelector('#nativeFolderTitle').textContent === '工作资料'`);
+      await restoredPeer.waitFor(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent === '工作资料'`);
       assert.equal(await restoredPeer.evaluate(`document.querySelector('#nativeSort').value`),'title');
     } finally { restoredPeer.close(); }
 
@@ -285,7 +289,7 @@ export async function testNativeBookmarksBrowser(page, openPeer, downloadDirecto
     // Visual evidence uses the actual extension page and real native bookmark data.
     await page.navigate(await page.evaluate('location.href'));
     await page.evaluate(`document.querySelector('[data-workspace-switch="bookmarks"]').click()`);
-    await page.waitFor(`document.querySelector('#nativeFolderTitle').textContent === '工作资料'`);
+    await page.waitFor(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent === '工作资料'`);
     await page.evaluate(`document.documentElement.dataset.lang = 'zh'; document.dispatchEvent(new Event('super-tab-out-language-change')); document.querySelector('#bookmarkLibraryNav [data-native-folder="${fixture.parent.id}"]').click()`);
     await page.evaluate(`document.querySelector('[data-native-id="${fixture.folder.id}"] [data-native-folder]').click(); document.querySelector('[data-bookmark-view="list"]').click()`);
     await page.evaluate(`document.querySelector('#toastDismiss').click()`);
@@ -352,7 +356,7 @@ export async function testNativeBookmarksBrowser(page, openPeer, downloadDirecto
     const importedCategory = importedTree[0].children.find(node => node.title === '迁移测试');
     assert.equal(importedCategory.children.find(node => node.title === '设计文档').children[0].url, 'https://import.test/path?q=1#section');
     assert.equal(importedCategory.children.some(node => node.title === '分类直属链接'), true);
-    await page.waitFor(`document.querySelector('#nativeFolderTitle').textContent === 'BrowseLoom 旧书签'`);
+    await page.waitFor(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent === 'BrowseLoom 旧书签'`);
     const resultShot = await page.send('Page.captureScreenshot', { format: 'png', fromSurface: true }, 30000);
     await writeFile(resolve(output, 'legacy-import-result.png'), Buffer.from(resultShot.data, 'base64'));
     const afterImport = await page.evaluate(`chrome.bookmarks.getTree()`);

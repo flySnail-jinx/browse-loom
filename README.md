@@ -1,337 +1,89 @@
 <div align="center">
 
-<img src="./brand/browseloom-mark.png" alt="BrowseLoom logo" width="112">
+<img src="./brand/browseloom-mark.png" alt="BrowseLoom logo" width="80">
 
 <h1>BrowseLoom</h1>
 
-<hr />
-
-<h3>The Local-First New Tab Dashboard for Chrome</h3>
-
-<p>
-  <img alt="version v1.1.2" src="https://img.shields.io/badge/version-v1.1.2-2388d9?labelColor=555555">
-  <img alt="platform Chrome" src="https://img.shields.io/badge/platform-Chrome-9a9a9a?labelColor=555555">
-  <img alt="built with MV3 and Vanilla JS" src="https://img.shields.io/badge/built%20with-MV3%20%2B%20Vanilla%20JS-ff7a3d?labelColor=555555">
-  <img alt="license Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-35c52a?labelColor=555555">
-</p>
-
-<p>
-  English | <a href="./README.zh-CN.md">中文</a> | <a href="./CHANGELOG.md">Changelog</a>
-</p>
+English · <a href="./README.zh-CN.md">简体中文</a> · <a href="./CHANGELOG.md">Changelog</a>
 
 </div>
 
-**A calm, local-first browser workspace for Chrome.**
+BrowseLoom turns Chrome’s new tab page into a place to find an open tab, return to a folder of bookmarks, or save a set of pages to reopen together. The side panel gives you access to your tabs while you read another page.
 
-BrowseLoom brings open tabs, Chrome Tab Groups, native browser bookmarks, saved sessions, and later-reading items into one visual workspace. It replaces the default new tab page, adds an optional side panel, protects pinned tabs, and stores extension settings locally. Native bookmarks follow the browser’s own storage and sync settings.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/browseloom/ellnlgnkehofpjbgceeaoobhbkinkcol)** · [Load from source](#load-from-source) · [Privacy policy](./PRIVACY.md)
 
-No server. No account. No telemetry. No build step. Load the `extension/` folder and use it.
+![Open tabs arranged by website in the BrowseLoom new tab page](./store-assets/browseloom-1-tabs.jpg)
 
-Chrome 116 or newer is required. Edge and Brave may work when they provide the same Manifest V3 capabilities, but they are not release commitments.
+The screenshots show the extension in this repository. Choose **Tabs** or **Bookmarks** under **Settings → General → Default page** to pick where a new tab starts.
 
-**Development status:** this worktree contains native bookmark browsing and direct legacy import, not a store release. Basic native bookmark management is available. Promotional screenshots below still show the previous version.
+## Find and organize tabs
 
-Release notes are tracked in [`CHANGELOG.md`](./CHANGELOG.md).
+- **Switch to an open page.** Use **By website** to browse by site, or **By group** when you have Chrome Tab Groups. Press `/` to search. For example, `domain:github.com` filters by site and `group:research` by group name. Use `url:` to match part of an address or `saved:true` to find saved items.
+- **Clear duplicate tabs.** Close extra copies of the same URL while keeping one open. Pinned tabs stay out of duplicate cleanup and bulk-close actions.
+- **Keep something for later.** **Read later** saves a page’s address and closes the tab. To pick up a whole project later, save the current window or all windows as a **Page collection**. Saving a collection keeps the windows open. Reopen it in the current window or recreate its saved windows.
+- **Work from the side panel.** Search tabs, Read later, and collections, switch to a tab, or reopen a recently closed tab or window.
 
----
+![Chrome Tab Groups displayed on the new tab page](./store-assets/browseloom-3-groups.jpg)
 
-## Highlights
+## Use your Chrome bookmarks
 
-- **Text-first command desk**: a quieter new-tab layout with clear hierarchy, compact controls, and no decorative brand icon in the page header.
-- **Native bookmark browsing (phase A)**: connect browser bookmarks to browse their actual folder hierarchy, breadcrumbs, title/URL search, grid/list views and a preferred start folder.
-- **Live browser changes**: edits made in the browser bookmark manager appear here. Use the item’s “…” button or context menu to move or delete bookmarks and folders. Create bookmarks and folders from the toolbar; edit or rename from the item menu. Drag edges in Browser order to reorder, or drop onto folders to move.
-- **Legacy data preserved**: “Old extension bookmarks → Import into Chrome” shows the destination and totals, then imports all supported entries into a dedicated native folder with one confirmation. Categories, folders and source duplicates are preserved without per-item selection. Progress is retained for continuation and retry. Old data and notes are kept; JSON backup is optional. Back up extension-only fields before uninstalling; native bookmark synchronization depends on browser account settings and storage location.
-- **Two ways to organize tabs**: switch between domain grouping and Chrome's native Tab Groups.
-- **Fast tab filtering**: press `/` and filter cards, chips, URLs, and group names in real time.
-- **Search operators**: narrow results with `domain:`, `group:`, `url:`, and `saved:`; fuzzy matches are highlighted.
-- **Side Panel tab center**: search, jump, save, close, dedupe, restore recently closed tabs, and save the current or all windows without leaving the current page.
-- **Keyboard and omnibox entry points**: use `loom` in the address bar for search/actions, or commands for panel/session/privacy workflows.
-- **Contextual local and web search**: keep filtering the active tabs or bookmarks workspace, or explicitly switch the same field to web search using your browser’s default search engine.
-- **Accessibility and motion controls**: icon buttons have accessible labels, chips support keyboard activation, and system reduced-motion preferences are respected.
-- **Personal wallpapers**: import up to 10 local JPEG, PNG, or WebP images, adjust each image's focal point and overlay, and keep the library inside the browser profile.
-- **Privacy mode for screen sharing**: click the lock or press `Esc` to hide the tab dashboard behind a clean clock screen.
-- **Pinned tabs are protected**: pinned tabs are excluded from cards, counts, duplicate cleanup, and bulk-close actions.
-- **One-click duplicate cleanup**: repeated URLs are marked and can be cleaned while keeping one copy.
-- **Save for later**: stash a tab into a local checklist before closing it.
-- **Auto-refresh**: tab open, close, navigation, and group changes refresh the dashboard automatically.
-- **Bilingual UI**: switch between English and Simplified Chinese from Settings.
-- **More themes, easier switching**: choose from 14 built-in palettes in the lightweight Settings panel.
-- **Switchable local backgrounds**: choose Liquid Glow, Light Rays, Prism, or a static low-power background. Only the selected renderer runs, and the preference stays on this device.
-- **Local-first privacy posture**: settings and saved tabs stay on your machine.
+Open **Bookmarks** and choose **Connect browser bookmarks**. Once you grant access, the folder tree shows the bookmarks from your Chrome profile. Use the folder tree or breadcrumbs to navigate, switch between list and grid, or search all folders by title or URL. A search result can take you straight to its folder. By default, the workspace remembers your last folder and layout.
 
----
+![The native bookmark workspace with its folder tree, nested folders and saved links](./store-assets/browseloom-2-bookmarks.jpg)
 
-## Screens and Controls
+- Open **…** inside a writable folder to add a bookmark or folder. Use an item’s **…** or right-click it to edit, rename, move, or delete it.
+- In **Browser order**, drag an item to another item’s edge to reorder it. Drop it in the center of a folder to move it inside.
+- Edits apply directly to Chrome bookmarks. Deleting a folder asks for confirmation and includes its contents. Chrome controls whether those changes sync to other devices. You can remove BrowseLoom’s bookmark access in **Settings → Data & privacy**.
 
-![BrowseLoom tab workspace](./store-assets/browseloom-1-tabs.jpg)
+**Upgrading from an older version?** If you have **Old extension bookmarks**, choose **Import into Chrome**, review the destination and counts, then select **Import all**. The import copies supported entries into a dedicated folder, preserving categories, folders, and repeated URLs. You can resume an interrupted import. Notes and custom icons stay in the original local library. Use **Export backup** to keep them before uninstalling.
 
-The tab workspace groups open pages into scannable cards while keeping saved-for-later items and sessions close at hand. These screenshots were captured from the current extension with a clean profile and public demo pages.
+## Appearance, search and privacy
 
-The top-right controls are intentionally compact:
+Choose English or Simplified Chinese in **Settings → Appearance**. Pick a theme, change folder icons, or use the built-in backgrounds, including Snow peaks. You can also add up to ten local JPEG, PNG, or WebP wallpapers. Before screen sharing, click the lock on the Tabs page to cover the dashboard. **Settings → Screen cover** controls the clock, date, and display text.
 
-- **Lock**: toggles privacy mode.
-- **Settings**: opens language, theme, background, type, and privacy-screen options.
-
-Available themes:
-
-| Theme | Tone |
+| Screen cover | Appearance settings |
 | --- | --- |
-| Adaptive Glow | Follows Chrome/Edge light or dark appearance |
-| Ivory Page | Minimal white workspace |
-| Material Orbit | Clean Material-inspired color system |
-| Cupertino Mist | Soft Apple-style glass and mist |
-| Warm Parchment | Soft editorial paper |
-| Midnight Voyage | Dark, quiet workspace |
-| Frost Field | Crisp blue-white |
-| Forest Isle | Muted green and earth |
-| Graphite Gold | Dark graphite with gold accents |
-| Coral Tide | Coastal teal with coral |
-| Plum Shade | Low-saturation plum |
-| Matcha Haze | Calm green reading mode |
-| Ember Slate | Dark slate with warm energy |
-| Lavender Breeze | Light lavender with mint |
+| ![The dashboard covered for screen sharing](./store-assets/browseloom-4-privacy.jpg) | ![Appearance settings for the new tab page](./store-assets/browseloom-5-settings.jpg) |
 
-Current product screens:
+Read later, collections, preferences and personal wallpapers stay in your browser profile. BrowseLoom requires no account and collects no telemetry. Search starts in the current workspace. Switching to web search sends the submitted query to your browser’s default search engine. Two optional services are off by default. Enabling external icons sends site domains to DuckDuckGo. Enabling Baidu suggestions sends text typed in web search to Baidu. [Privacy policy and permissions](./PRIVACY.md)
 
-| Bookmark Workspace | Chrome Groups |
+## Shortcuts
+
+| Shortcut | Action |
 | --- | --- |
-| ![BrowseLoom bookmark workspace](./store-assets/browseloom-2-bookmarks.jpg) | ![Chrome Tab Groups view](./store-assets/browseloom-3-groups.jpg) |
+| `/` | Focus search on the Tabs or Bookmarks page |
+| `←` / `→` | Switch to Bookmarks / Tabs when no control has focus |
+| `Esc` | On the Tabs page, clear focused search or toggle the screen cover when no field or menu is active |
+| `Ctrl+Shift+G` (`⌘+Shift+G` on Mac) | Switch between website and group views when Chrome groups exist |
+| `Ctrl+Shift+Y` (`⌘+Shift+Y` on Mac) | Open the side panel |
+| `Ctrl+Shift+D` (also Control on Mac) | Open Bookmarks with instructions for saving the current page using Chrome’s bookmark star |
+| `Ctrl+Shift+Z` (also Control on Mac) | Switch between BrowseLoom and the tab you opened from it |
 
-| Privacy Mode | Appearance Settings |
+In Chrome’s address bar, type `loom`, press Tab, then enter a search term, `panel` to open the side panel, or `save-session` to save this window. Browser shortcut assignments are available at `chrome://extensions/shortcuts`.
+
+## Load from source
+
+Chrome 116 or newer is required. The extension loads directly from the repository.
+
+1. Clone the project with `git clone https://github.com/flySnail-jinx/browse-loom.git`.
+2. Open `chrome://extensions`, enable **Developer mode**, then click **Load unpacked**.
+3. Select the `extension/` directory inside the clone and open a new tab.
+
+To update, run `git pull` in the clone and click **Reload** on the extension card. Chrome is the supported browser. Edge and Brave may work where they provide the same Manifest V3 APIs.
+
+### Development and verification
+
+| Command | What it does |
 | --- | --- |
-| ![Privacy mode](./store-assets/browseloom-4-privacy.jpg) | ![Appearance settings](./store-assets/browseloom-5-settings.jpg) |
+| `npm test` | Run the unit tests |
+| `npm run dev:host` | Launch Chrome for Testing with a separate profile and demo tabs |
+| `npm run test:browser` | Check the dashboard, side panel, search and settings in Chrome for Testing |
+| `npm run test:bookmarks` | Exercise the native bookmark workspace in Chrome for Testing |
+| `npm run capture:store-assets` | Capture the screenshots used here and in the store listing |
+| `npm run validate` | Rebuild the Chrome and Edge ZIPs in `dist/` and check their contents against the source |
 
----
+Use Node.js 22 or newer for browser tests and screenshot capture. Set `CHROME_BIN` to the Chrome for Testing executable if it is outside the default location under `tools/chrome-for-testing/`. Use `npm run dev:host -- --no-seed-tabs` to launch without demo tabs. [Store listing copy and assets](./STORE_LISTING.md)
 
-## Install
+## Attribution and license
 
-1. Clone the repo:
-
-```bash
-git clone https://github.com/flySnail-jinx/browse-loom.git
-cd browse-loom
-```
-
-2. Open your browser extension page:
-
-```text
-chrome://extensions
-edge://extensions
-brave://extensions
-```
-
-3. Enable **Developer mode**.
-4. Click **Load unpacked**.
-5. Select the `extension/` folder in this repo.
-6. Open a new tab.
-
-To update later, pull the latest code and click **Reload** on the extension page:
-
-```bash
-git pull
-```
-
----
-
-## Debugging
-
-For normal manual testing, use Chrome and load the `extension/` folder from `chrome://extensions`.
-
-For automated extension testing, use **Chrome for Testing** instead of the regular branded Chrome app. Recent branded Chrome builds can block command-line unpacked-extension loading, while Chrome for Testing keeps that workflow available for automation.
-
-This workspace can keep a local browser binary at:
-
-```text
-tools/chrome-for-testing/
-```
-
-That directory is intentionally ignored by Git because it is large and only needed for local debugging. It is not included in the Chrome Web Store / Edge Add-ons zip packages.
-
-Launch the latest local extension build:
-
-```bash
-npm run dev:host
-```
-
-By default the script also prepares a repeatable manual regression scenario on every launch: pinned homepages, duplicate URLs, native Chrome Tab Groups, a collapsed group, mixed ungrouped tabs, a recently closed tab, saved-for-later items, saved sessions, activity metrics, and achievements. It cleans previously seeded tabs before recreating the scenario, so repeated `npm run dev:host` runs do not stack duplicate seed tabs.
-
-Use `scripts/launch-chrome-testing.sh --no-seed-tabs` for a clean browser, or `--reset-profile` for a fresh profile before seeding.
-
-Optional overrides: `CHROME_BIN`, `PROFILE_DIR`, `REMOTE_DEBUGGING_PORT`, `SEED_TABS`, `SEED_DELAY_MS`, `SEED_CLEANUP`, and `SEED_REQUIRED`.
-
-## Validation
-
-No build step is required, but the repo includes lightweight local checks for extension changes:
-
-```bash
-npm test
-npm run validate
-```
-
-`npm run validate` rebuilds both store ZIPs, then checks `manifest.json`, script syntax, service loading order, the exact ZIP allowlist, and each packaged file's SHA-256 content against the current source.
-
----
-
-## Keyboard Shortcuts
-
-| Key | Action |
-| --- | --- |
-| `/` | Focus the open-tabs filter field |
-| `Esc` while the filter is focused | Clear and blur the filter |
-| `Esc` elsewhere | Toggle privacy mode |
-| `Ctrl/Cmd + Shift + G` | Toggle Groups / Domains view |
-| `Ctrl/Cmd + Shift + Y` | Open the Side Panel |
-| `Ctrl + Shift + D` | Open bookmarks with guidance to use the browser bookmark star (in-page capture is pending) |
-| `Ctrl + Shift + Z` | Switch between BrowseLoom and the tab you opened from it |
-
-Omnibox keyword: type `loom` then a query or action such as `panel`, `save-session`, `dedupe`, or `privacy`.
-
----
-
-## Feature Details
-
-### Tab Dashboard
-
-BrowseLoom reads your open tabs with `chrome.tabs.query({})`, filters out browser-internal pages, and renders useful cards:
-
-- domain cards for normal browsing
-- a Homepages card for landing pages like Gmail, X, YouTube, LinkedIn, and GitHub
-- optional Chrome Tab Groups view
-- duplicate badges for repeated URLs
-- localhost labels with port numbers
-- `Ctrl + Shift + Z` quick return between the dashboard and the tab opened from it; only tab/window IDs are kept in memory for the browser session
-
-### Search
-
-The search pill uses one local index for open tabs, Chrome group titles, saved-for-later items, and saved sessions. Supported filters:
-
-| Filter | Example |
-| --- | --- |
-| `domain:` | `domain:github auth` |
-| `group:` | `group:work api` |
-| `url:` | `url:docs extensions` |
-| `saved:` | `saved:true article` or `saved:false github` |
-
-### Side Panel
-
-The Side Panel keeps BrowseLoom available while you stay on the current page:
-
-- search open tabs, saved-for-later items, and saved sessions
-- open from `Ctrl/Cmd + Shift + Y` or omnibox actions such as `loom panel`
-- jump to a tab, save it for later, or close it
-- clean duplicates while keeping one copy
-- restore browser-level recently closed tabs/windows via `chrome.sessions`
-- save the current window by default, or explicitly save all windows
-- view Tab Health, weekly stats, top domains, and achievements
-
-### Chrome Tab Groups
-
-Domain cards can create native Chrome Tab Groups. Group cards can be renamed, recolored, collapsed/expanded, ungrouped, or saved as a session. Pinned tabs are never saved. Sessions preserve window structure without storing Chrome window IDs; restore defaults to the current window, with an explicit option to recreate the saved windows.
-
-### Closing Behavior
-
-The extension uses exact URL matching for close actions. This keeps bulk actions scoped to the tabs shown in the card and avoids closing unrelated pages on the same host.
-
-Pinned tabs are skipped by every bulk-close and duplicate-cleanup action.
-
-### Save for Later
-
-The Save for later button saves a tab into `chrome.storage.local` before closing it. Saved items stay local and can be checked off into the archive.
-
-### Privacy Mode
-
-Privacy mode hides the tab dashboard and shows a minimal clock/date screen. It is useful before screen sharing or recording. You can customize whether the privacy screen shows:
-
-- clock
-- date
-- custom text
-- external favicon requests
-
-### Themes and Language
-
-Theme choice is stored in `localStorage` and applied before the page paints, so the selected theme does not flash back to the default on reload.
-
-Language choice is also stored locally and applied early. The switch affects fixed UI labels only; tab titles, URLs, Chrome group names, and user-entered text are not translated or modified.
-
----
-
-## Privacy
-
-BrowseLoom is local-first.
-
-Stored locally:
-
-- saved-for-later tabs
-- saved sessions
-- lightweight activity stats and achievements
-- privacy mode state and settings
-- view mode
-- language choice
-- theme choice
-- favicon cache
-- search suggestion preferences (legacy search engine settings remain stored but are not used to route searches)
-- personal wallpaper images, thumbnails, focal points, and overlay settings
-
-Native bookmarks use the browser’s internal favicon endpoint first (`favicon` permission). If that endpoint fails, existing cached icons or the explicitly enabled external icon service can be used; otherwise a generic website icon remains.
-
-External favicon requests are disabled by default. The privacy settings explain that enabling site icons sends website domain names to DuckDuckGo; requests begin only after the user turns this option on. When disabled, cached favicons can still render, but new domains will not call the icon service.
-
-Baidu search suggestions are also optional and disabled by default. Enabling them requests runtime access to `suggestion.baidu.com`; only text typed while the search box is using a web search engine is sent, with credentials omitted. Local tab and bookmark filtering remains on-device.
-
-Optional external requests, after the user enables the corresponding feature, are:
-
-- `icons.duckduckgo.com` for favicons, cached locally for 7 days
-- `suggestion.baidu.com` for text suggestions while any web search engine is selected
-
-No Google Fonts are used. Fonts come from system font stacks.
-
-Privacy mode hides the dashboard and does not change the selected search source.
-
-Store upload packages are generated locally into `dist/` with `npm run package`. The Chrome package is the supported release artifact; the Edge package is a capability-compatible convenience artifact. ZIP files are ignored by Git and must not be committed.
-
----
-
-## Permissions
-
-The extension currently requests:
-
-| Permission | Why it is needed |
-| --- | --- |
-| `tabs` | Read, focus, close, and group open tabs |
-| `storage` | Persist saved tabs, sessions, stats, privacy settings, and view mode |
-| `tabGroups` | Read, render, create, update, collapse, and ungroup Chrome Tab Groups |
-| `sidePanel` | Show the Side Panel tab center |
-| `sessions` | Show and restore recently closed browser tabs/windows |
-| `bookmarks` (optional) | Read the native bookmark tree and observe changes after the user connects; confirmed moves, deletions and imports modify native bookmarks |
-| `suggestion.baidu.com` (optional host) | Fetch suggestions only after the user enables Baidu online suggestions |
-
----
-
-## Tech Stack
-
-| Area | Implementation |
-| --- | --- |
-| Extension platform | Chrome Manifest V3 |
-| UI | Plain HTML, CSS, JavaScript |
-| Storage | `chrome.storage.local` and `localStorage` |
-| Sound | Web Audio API |
-| Animations | CSS transitions and JavaScript particles |
-| Build | None |
-
-Everything runs locally in the extension. The background service worker owns browser-level entry points such as toolbar bookmark capture, badge count, commands, omnibox actions, side panel, and lightweight session actions.
-
----
-
-## Attribution and License
-
-BrowseLoom is licensed under the Apache License, Version 2.0.
-
-This project is a derivative work based on **[Super Tab Out](https://github.com/SivanCola/super-tab-out)** by **Sivan**, licensed under Apache-2.0. Super Tab Out includes modified portions of **[Tab Out](https://github.com/zarazhangrui/tab-out)** by **Zara Zhang**, licensed under the MIT License.
-
-The Apache-2.0 license text is in [`LICENSE`](./LICENSE). Required upstream MIT copyright and permission notices are preserved in [`NOTICE`](./NOTICE). Please do not remove those notices from substantial copies or distributions.
-
-This fork adds security hardening, Manifest V3 updates, cross-browser new-tab handling, pinned-tab protection, Chrome Tab Groups view, bilingual UI, expanded theme support, privacy mode, tab filtering, favicon caching, and local-first saved-tab workflows.
-
-This project is not affiliated with Google, Chrome, Microsoft Edge, Brave, DuckDuckGo, or the upstream authors. Product names and service names are used only to describe compatibility or attribution.
-
-Apache-2.0. See [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE).
+BrowseLoom is licensed under Apache-2.0. It derives from Sivan’s [Super Tab Out](https://github.com/SivanCola/super-tab-out) (Apache-2.0), which includes portions of Zara Zhang’s [Tab Out](https://github.com/zarazhangrui/tab-out) (MIT). Keep the upstream notices with redistributed copies. [License](./LICENSE) · [Attribution notices](./NOTICE) · [Third-party notices](./extension/THIRD_PARTY_NOTICES.txt)

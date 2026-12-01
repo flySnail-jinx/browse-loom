@@ -1,195 +1,120 @@
-# Chrome Web Store Listing Draft
+# BrowseLoom · Chrome Web Store listing
 
-Use this document as copy-and-paste source material for the Chrome Web Store Developer Dashboard.
+Use the descriptions and matching screenshots below for the English and Simplified Chinese listings. They describe the extension in this checkout. Submit them with the version whose interface they show. [Public listing](https://chromewebstore.google.com/detail/browseloom/ellnlgnkehofpjbgceeaoobhbkinkcol)
 
-## Basic Information
+## Product details
 
-**Name**
-
-```text
-BrowseLoom
-```
-
-**Short description**
-
-```text
-A local-first workspace for tabs, bookmarks, saved sessions, and later-reading items.
-```
-
-**Category**
-
-```text
-Productivity
-```
-
-**Language**
-
-```text
-English
-```
-
-The package includes English and Simplified Chinese extension metadata. Create matching localized store listings in the Developer Dashboard.
-
-## Detailed Description
-
-```text
-BrowseLoom replaces your new tab page with a local dashboard for open browser tabs.
-
-It helps you understand what is open, find the right tab faster, clean up duplicates, and close groups of tabs without accidentally touching pinned tabs.
-
-Highlights:
-- Use up to 10 personal wallpapers stored only in the local browser profile
-- Group tabs by domain or by Chrome's native Tab Groups
-- Filter tabs instantly with the / shortcut
-- Hide tab details with privacy mode before screen sharing
-- Protect pinned tabs from bulk-close and duplicate-cleanup actions
-- Detect duplicate pages and close extras while keeping one copy
-- Save tabs for later in a local checklist
-- Manage native browser bookmarks: create, edit, rename, move, reorder and delete, with optional access and explicit legacy import
-- Save the current window by default or explicitly save all windows
-- Restore a saved session into the current window or recreate its window structure
-- Switch between English and Simplified Chinese
-- Choose from 14 built-in visual themes
-- Refresh automatically when tabs open, close, or navigate
-- Store preferences and saved tabs locally
-
-Privacy:
-BrowseLoom does not require an account, does not use analytics, does not sell data, and does not upload your tab list or personal wallpapers to a server. Saved tabs, preferences, and imported wallpapers stay on your device. The extension may request favicons from DuckDuckGo's icon service when enabled. Baidu suggestions are separately optional and off by default; when enabled, text typed while any web search engine is selected is sent to suggestion.baidu.com.
-
-Attribution:
-BrowseLoom is distributed under the Apache License 2.0. It is a derivative work based on Super Tab Out by Sivan, which is licensed under Apache-2.0. Super Tab Out includes modified portions of Tab Out by Zara Zhang, which is licensed under the MIT License. Required upstream notices are preserved in this project's NOTICE file. This project is not affiliated with Google, Chrome, Microsoft Edge, Brave, DuckDuckGo, or the upstream authors.
-```
-
-## Single Purpose Statement
-
-Use this in the Privacy tab if prompted.
-
-```text
-BrowseLoom replaces the new tab page with a local workspace for organizing open tabs, saved sessions, later-reading items, and user-managed browser links.
-```
-
-## Permission Justifications
-
-Use these explanations in the Privacy / Permissions sections if requested.
-
-| Permission | Justification |
+| Field | Value |
 | --- | --- |
-| `tabs` | Required to read open tabs, display tab titles and URLs, focus selected tabs, close tabs, and create tab groups from the dashboard. |
-| `storage` | Required to store saved-for-later tabs, saved sessions, local stats, privacy settings, language, theme, and view preferences locally. |
-| `tabGroups` | Required to read, create, update, collapse, and ungroup Chrome Tab Groups. |
-| `sidePanel` | Required to provide the optional side panel tab center while the user stays on the current webpage. |
-| `sessions` | Required to show and restore recently closed browser tabs/windows. |
-| `bookmarks` (optional) | Requested when the user connects browser bookmarks. Reads the native tree and observes changes; user actions create, edit, move or delete bookmarks and folders. Legacy import creates entries only after confirmation. The old local library is retained. |
-| `https://suggestion.baidu.com/*` (optional host) | Requested only when the user enables Baidu suggestions, so the extension can fetch suggestions for text typed while any web search engine is selected. |
+| Name in both languages | BrowseLoom |
+| Category | Tools |
+| Default language | English |
+| Additional language | Simplified Chinese |
 
-## Privacy Practices Answers
+Chrome reads the name and short description from the package. Keep the manifest message references and both locale files when building the ZIP. Enter each long description in its own Store listing language. [English metadata](./extension/_locales/en/messages.json) · [简体中文元数据](./extension/_locales/zh_CN/messages.json)
 
-Suggested factual answers based on the current implementation:
+## English
 
-- The extension does not sell user data.
-- The extension does not use user data for advertising.
-- The extension does not transfer tab lists to a backend server.
-- The extension does not collect analytics or telemetry.
-- The extension stores saved tabs and preferences locally using browser storage.
-- The extension stores saved sessions, lightweight stats, and achievement flags locally using browser storage.
-- The extension uses tab titles and URLs only to render and manage the local dashboard.
-- The extension uses `chrome.sessions` only to show and restore recently closed tabs/windows.
-- The extension requests favicons from `icons.duckduckgo.com` only when external favicons are enabled, and caches them locally.
-- The extension requests Baidu suggestions only when the user enables them and types while any web search engine is selected; credentials are omitted.
-
-## Support / Homepage URLs
-
-**Homepage URL**
+**Short description from the package**
 
 ```text
-https://github.com/flySnail-jinx/browse-loom
+Organize tabs, bookmark pages, and save page collections locally. Includes screen cover and themes.
 ```
 
-**Support URL**
+**Detailed description**
 
 ```text
-https://github.com/flySnail-jinx/browse-loom/issues
+Find an open tab, pick up yesterday’s research, or tidy your Chrome bookmarks from a new tab. BrowseLoom has two pages, Tabs and Bookmarks. Choose which one opens by default.
+
+• Find and close tabs. View them by website or Chrome tab group, press / to search, and close duplicate tabs. Pinned tabs are protected during cleanup.
+• Pick up where you left off. Save a single tab to Read later and close it. Save a whole window or all windows as a page collection and keep working. Reopen the collection together or restore its separate windows.
+• Work with your existing Chrome bookmarks. Connect them when you choose, browse the folder tree in list or grid view, and search by title or URL. Add, edit, move or delete items with the actions menu. In browser order, drag items to reorder them or drop them into folders. Changes apply directly to Chrome and follow its sync settings. Deleting a folder also deletes its contents and requires confirmation.
+• Keep the current page in view. Open the side panel to switch tabs, save a window, or reopen a recently closed tab or window. To search the web from a new tab, switch the search box to your browser’s default search engine.
+• Choose a theme or a personal wallpaper, change how bookmark folders look, or cover the Tabs page with a clock before sharing your screen. The interface supports English and Simplified Chinese.
+
+Upgrading from the old bookmark library? Preview the destination and confirm to copy supported bookmarks and folders into Chrome. Your old library, including notes and custom icons, stays available for JSON backup.
+
+BrowseLoom requires no account and collects no analytics. Read later, page collections, preferences and personal wallpapers stay in your browser profile. Two network options are off by default. Turn on website icons to send site domains to icons.duckduckgo.com, or enable Baidu suggestions to send what you type in web search to suggestion.baidu.com. Local tab and bookmark searches stay on your device.
 ```
 
-**Privacy policy URL**
+## 简体中文
 
-After pushing `PRIVACY.md` to GitHub, use the public file URL:
+**扩展包内的简短说明**
 
 ```text
-https://github.com/flySnail-jinx/browse-loom/blob/main/PRIVACY.md
+整理标签页，收藏网页，保存网页合集。支持遮屏和主题切换，内容保存在本机。
 ```
 
-## Screenshot Checklist
+**详细说明**
 
-Chrome Web Store screenshots should show the extension's actual UI. Recommended set:
+```text
+从新标签页找到刚才打开的网页、接着读昨天的资料，或整理 Chrome 里已有的书签。BrowseLoom 提供「标签页」和「书签」两个页面，可以选择默认打开哪一个。
 
-1. **Main dashboard in domain view**
-   - Upload: `store-assets/browseloom-1-tabs.jpg`
-   - Show several domain cards.
-   - Include the tab filter control and theme/language controls.
-   - Demonstrates the primary new-tab value.
+• 查找和清理标签页。按网站或 Chrome 标签组查看，按 / 搜索，集中关闭重复页面。批量清理会保留固定标签页。
+• 留下稍后要看的网页。把单个标签页存入「稍后再看」并关闭，或把当前窗口、所有窗口存成「网页合集」，继续使用已打开的页面。下次可以一起打开合集，也可以按原来的窗口分别打开。
+• 直接整理 Chrome 书签。按需授权后，可以沿文件夹树浏览，用列表或网格查看，按名称或网址搜索。从操作菜单新增、编辑、移动或删除条目，也可以在「浏览器顺序」下拖动排序或拖入文件夹。改动直接写入 Chrome，并按浏览器的同步设置生效。删除文件夹会同时删除其中的内容，操作前需要确认。
+• 阅读时也能切换标签页。从侧边栏跳转到其他页面、保存窗口，或重新打开最近关闭的标签页和窗口。新标签页的搜索框也可以切换到浏览器默认搜索引擎，直接搜网页。
+• 调整日常使用的外观。切换主题、导入个人壁纸、选择书签文件夹的图标样式和配色。分享屏幕前可以用时钟遮住标签页工作区。界面支持中文和英文。
 
-2. **Bookmark workspace**
-   - Upload: `store-assets/browseloom-2-bookmarks.jpg`
-   - Show categories, flexible folder boards, recent bookmarks, and popular bookmarks.
-   - Demonstrates the plugin-local bookmark workflow.
+如果曾使用旧版书签库，可以先查看目标文件夹，再确认将支持的书签和文件夹复制到 Chrome。旧库及其中的备注和自定义图标仍保留在本机，可导出 JSON 备份。
 
-3. **Chrome Tab Groups view**
-   - Upload: `store-assets/browseloom-3-groups.jpg`
-   - Create at least one Chrome Tab Group before taking the screenshot.
-   - Show the Groups / Domains toggle.
-   - Demonstrates native group support.
+BrowseLoom 无需账号，不收集分析数据。「稍后再看」、网页合集、偏好和个人壁纸保存在本地浏览器中。两项联网选项均默认关闭。开启「联网取图标」后，网站域名会发送至 icons.duckduckgo.com。开启「百度建议」后，搜网页时输入的文字会发送至 suggestion.baidu.com。本地标签页和书签搜索始终在设备上完成。
+```
 
-4. **Privacy mode**
-   - Upload: `store-assets/browseloom-4-privacy.jpg`
-   - Show the clock privacy screen.
-   - Keep the UI free of private tab titles.
-   - Demonstrates screen-sharing safety.
+## Screenshots and promotional images
 
-5. **Appearance settings**
-   - Upload: `store-assets/browseloom-5-settings.jpg`
-   - Show language, theme, background, and type controls.
-   - Demonstrates customization and bilingual support.
+Upload the five 1280 × 800 screenshots in the same order for each language. The READMEs use images from these same sets. Recreate the screenshots with `npm run capture:store-assets` when the interface changes. [Chrome Web Store image guidelines](https://developer.chrome.com/docs/webstore/best-listing#screenshots)
 
-6. **Saved for later**
-   - Save one or two tabs.
-   - Show the right-side saved checklist.
-   - Demonstrates local workflow beyond closing tabs.
+| Screenshot | English listing | 简体中文商店页 |
+| --- | --- | --- |
+| 1. Open tabs by website · 按网站整理标签页 | [English](./store-assets/browseloom-1-tabs.jpg) | [中文](./store-assets/zh-CN/browseloom-1-tabs.jpg) |
+| 2. Chrome bookmarks and folder tree · 浏览器书签和文件夹树 | [English](./store-assets/browseloom-2-bookmarks.jpg) | [中文](./store-assets/zh-CN/browseloom-2-bookmarks.jpg) |
+| 3. Native Chrome tab groups · Chrome 标签组 | [English](./store-assets/browseloom-3-groups.jpg) | [中文](./store-assets/zh-CN/browseloom-3-groups.jpg) |
+| 4. Screen cover on the Tabs page · 标签页遮屏 | [English](./store-assets/browseloom-4-privacy.jpg) | [中文](./store-assets/zh-CN/browseloom-4-privacy.jpg) |
+| 5. Appearance settings · 外观设置 | [English](./store-assets/browseloom-5-settings.jpg) | [中文](./store-assets/zh-CN/browseloom-5-settings.jpg) |
 
-## Screenshot Preparation Tips
+Use the shared icon and promotional tiles for both languages. After refreshing the bookmark screenshots, run `python3 scripts/build-store-promos.py` with Python 3 and Pillow to rebuild the tiles. [Chrome Web Store promotional images](https://developer.chrome.com/docs/webstore/images#promo)
 
-- Use a clean browser profile with non-sensitive tabs.
-- Avoid showing personal email addresses, account names, private docs, or internal work tabs.
-- Use demo pages such as:
-  - `https://github.com/flySnail-jinx/browse-loom`
-  - `https://example.com`
-  - `https://developer.chrome.com/docs/extensions/`
-  - `https://news.ycombinator.com`
-  - `https://www.wikipedia.org`
-- Pin one tab to demonstrate pinned-tab protection if useful.
-- Use the same theme across most screenshots for visual consistency, then use the theme picker screenshot to show variety.
-
-## Generated Local Assets
-
-These files are generated in this repository and can be uploaded directly:
-
-| Store field | Local file |
+| Store field | Shared asset |
 | --- | --- |
-| Store icon, 128x128 | `extension/icons/icon128.png` |
-| Screenshot 1 | `store-assets/browseloom-1-tabs.jpg` |
-| Screenshot 2 | `store-assets/browseloom-2-bookmarks.jpg` |
-| Screenshot 3 | `store-assets/browseloom-3-groups.jpg` |
-| Screenshot 4 | `store-assets/browseloom-4-privacy.jpg` |
-| Screenshot 5 | `store-assets/browseloom-5-settings.jpg` |
-| Small promo tile, 440x280 | `store-assets/promo-small-440x280.jpg` |
+| Store icon, 128 × 128 | [Extension icon](./extension/icons/icon128.png) |
+| Small promo tile, 440 × 280 | [Small tile](./store-assets/promo-small-440x280.jpg) |
+| Marquee promo tile, 1400 × 560 | [Marquee tile](./store-assets/promo-top-1400x560.jpg) |
 
-## Release Package Checklist
+## Privacy tab
 
-Before uploading:
+**Single purpose**
 
-- `manifest.json` is at the root of the ZIP.
-- Run `npm run validate`; it rebuilds both artifacts and verifies every packaged file against the current source.
-- The ZIP contains `app.js`, `background.js`, `index.html`, `style.css`, `theme-init.js`, `sidepanel.html`, `sidepanel.css`, `sidepanel.js`, the declared `services/`, locales, backgrounds, vendor Three.js files, notices, and icons.
-- The ZIP does not contain `.git`, `.omx`, `.DS_Store`, `__MACOSX`, or personal `config.local.js`.
-- The version in `manifest.json` is correct for this release.
-- The extension was loaded locally and smoke-tested after packaging.
+```text
+BrowseLoom helps people organize and return to their webpages by managing open tabs, native bookmarks and locally saved pages from a new tab or the side panel.
+```
+
+**Permission justifications**
+
+| Permission | What BrowseLoom uses it for |
+| --- | --- |
+| `favicon` | Display Chrome’s own site icons beside native bookmarks using its internal favicon URL. |
+| `search` | Submit an explicitly requested web search to Chrome’s configured default search engine. |
+| `tabs` | Display open tab titles and URLs, focus tabs, save their addresses, close tabs and reopen saved pages. |
+| `storage` | Save Read later, page collections, preferences, local activity counters, and legacy import progress. Keep quick-return tab and window IDs in session storage. |
+| `tabGroups` | Display native Chrome tab groups and let the user create, update, collapse or ungroup them. |
+| `sidePanel` | Open the tab manager alongside the current webpage. |
+| `sessions` | Display and restore recently closed tabs and windows in the side panel. |
+| `bookmarks` (optional) | Read and manage Chrome bookmarks when the user connects them. A confirmed legacy import creates entries in Chrome and retains the original local library. |
+| `https://suggestion.baidu.com/*` (optional host) | With the user's permission, request suggestions for text entered in web-search mode. Turning suggestions off removes this access. |
+
+**Data practices**
+
+BrowseLoom uses tab titles and URLs, group metadata, recently closed entries, and connected bookmarks to show and manage pages. Extension-managed data stays in the browser profile. Chrome manages storage and sync for native bookmarks. BrowseLoom has no account, developer backend, analytics, advertising, or data sales.
+
+Under **Settings → Data & privacy**, enabling **Fetch website icons** sends site domains to DuckDuckGo to retrieve icons. Under **Settings → Search**, enabling **Baidu suggestions** sends web-search input to Baidu without credentials. Both options start off. Submitting a web search sends the query to the browser’s default search provider. [Privacy policy](./PRIVACY.md)
+
+## Links and package preparation
+
+| Store field | Public URL |
+| --- | --- |
+| Homepage | [GitHub repository](https://github.com/flySnail-jinx/browse-loom) |
+| Support | [Issue tracker](https://github.com/flySnail-jinx/browse-loom/issues) |
+| Privacy policy | [Published policy](https://github.com/flySnail-jinx/browse-loom/blob/main/PRIVACY.md) |
+
+Before a package update, run `npm run validate` to rebuild the Chrome and Edge ZIPs and verify their packaged files against source. Select the Chrome ZIP for this listing and smoke-test the packaged extension. Its root includes the manifest, both locale directories and the license notices. [License](./LICENSE) · [Upstream attribution](./NOTICE)

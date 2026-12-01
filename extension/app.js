@@ -683,6 +683,15 @@ const UI_COPY = {
     privacyToggleTitle: "Toggle screen cover (Esc)",
     themeLabel: 'Theme',
     themeWarm: 'Warm Parchment',
+    bookmarkFolderIcons: 'Bookmark folder icons',
+    folderIconStyle: 'Style',
+    folderPalette: 'Palette',
+    folderSolid: 'Solid',
+    folderOutline: 'Outline',
+    folderWoodland: 'Woodland',
+    folderCoast: 'Coast',
+    folderAutumn: 'Autumn',
+    folderMono: 'Monochrome',
     themeWhite: 'Ivory Page',
     themeSystem: 'Adaptive Glow',
     themeMaterial: 'Material Orbit',
@@ -906,6 +915,15 @@ const UI_COPY = {
     privacyToggleTitle: "切换遮屏（Esc）",
     themeLabel: '主题',
     themeWarm: '暖笺',
+    bookmarkFolderIcons: '书签文件夹图标',
+    folderIconStyle: '样式',
+    folderPalette: '配色',
+    folderSolid: '实色',
+    folderOutline: '轮廓',
+    folderWoodland: '山林',
+    folderCoast: '海岸',
+    folderAutumn: '秋日',
+    folderMono: '单色',
     themeWhite: '素笺',
     themeSystem: '随光',
     themeMaterial: '星轨',
@@ -4917,6 +4935,22 @@ document.addEventListener('keydown', async (e) => {
 initSettingsPanelLayout();
 initDefaultWorkspaceSettings();
 initThemeSwitcher();
+for (const id of ['folderIconStyle', 'folderPalette']) {
+  const choices = Array.from(document.getElementsByName(id));
+  const key = 'tab-out-' + id;
+  try {
+    const saved = localStorage.getItem(key);
+    const choice = choices.find(input => input.value === saved);
+    if (choice) choice.checked = true;
+  } catch {}
+  document.documentElement.dataset[id] = choices.find(input => input.checked).value;
+  for (const input of choices) {
+    input.addEventListener('change', () => {
+      document.documentElement.dataset[id] = input.value;
+      try { localStorage.setItem(key, input.value); } catch {}
+    });
+  }
+}
 initCardOpacityControl();
 initFontSwitcher();
 initLanguageSwitcher();

@@ -523,12 +523,6 @@ body.command-drawer-open .command-drawer-backdrop {
   font-family: var(--font-sans);
 }
 
-.is-magnetic:not(.dragging) {
-  translate: var(--magnet-x, 0) var(--magnet-y, 0);
-  transition: translate .26s var(--glass-ease);
-  will-change: translate;
-}
-
 .glass-click-spark {
   position: fixed;
   z-index: 300;
@@ -582,10 +576,6 @@ body.command-drawer-open .command-drawer-backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .is-magnetic {
-    translate: none !important;
-  }
-
   .glass-click-spark {
     display: none !important;
   }

@@ -88,7 +88,12 @@
     return typeof node.syncing === 'boolean' ? t(node.syncing ? 'syncing' : 'local') : '';
   }
   function path(id) { return Native.pathFor(state.index, id); }
-  function folderIcon() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 8h18"/></svg>'; }
+  function folderIcon(open = false) {
+    const paths = open
+      ? '<path d="M3 18V6a2 2 0 0 1 2-2h4l3 3h6a2 2 0 0 1 2 2"/><path d="m3 18 2.5-7h16l-2.4 7.5A2 2 0 0 1 17.2 20H5a2 2 0 0 1-2-2Z"/>'
+      : '<path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 8h18"/>';
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  }
   function folderButton(id, label, extra = '') {
     return `<button type="button" data-native-folder="${escapeHtml(id || '')}" ${extra}>${escapeHtml(label)}</button>`;
   }
@@ -101,9 +106,10 @@
       const expanded = state.expanded.has(id);
       const source = depth === 0 ? scope(node) : '';
       const accessibleTitle = source ? `${title(node)} · ${source}` : title(node);
-      rows.push(`<div class="native-tree-row" style="--depth:${Math.min(depth, 12)}">
+      const colorLevel = depth === 0 ? 0 : (depth - 1) % 3 + 1;
+      rows.push(`<div class="native-tree-row" data-color-level="${colorLevel}" style="--depth:${Math.min(depth, 12)}">
         ${children.length ? `<button class="native-tree-toggle" type="button" data-native-expand="${escapeHtml(id)}" aria-expanded="${expanded}" aria-label="${escapeHtml(t(expanded ? 'collapse' : 'expand') + ': ' + title(node))}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="transform:rotate(${expanded ? 90 : 0}deg)"><path d="m6 4 4 4-4 4"/></svg></button>` : '<span class="native-tree-spacer"></span>'}
-        <button type="button" class="native-tree-folder" draggable="${Native.canModify(state.index, id)}" data-native-folder="${escapeHtml(id)}" title="${escapeHtml(accessibleTitle)}" aria-label="${escapeHtml(accessibleTitle)}" ${children.length ? `aria-expanded="${expanded}"` : ''} ${state.folderId === id ? 'aria-current="page"' : ''}>${folderIcon()}<span>${escapeHtml(title(node))}</span><span class="native-tree-count">${node.children.length}</span></button>
+        <button type="button" class="native-tree-folder" draggable="${Native.canModify(state.index, id)}" data-native-folder="${escapeHtml(id)}" title="${escapeHtml(accessibleTitle)}" aria-label="${escapeHtml(accessibleTitle)}" ${children.length ? `aria-expanded="${expanded}"` : ''} ${state.folderId === id ? 'aria-current="page"' : ''}>${folderIcon(expanded && children.length > 0)}<span>${escapeHtml(title(node))}</span><span class="native-tree-count">${node.children.length}</span></button>
       </div>`);
       if (expanded) children.forEach(child => visit(child, depth + 1));
     }
@@ -140,6 +146,33 @@
       button.setAttribute('aria-label', t(button.dataset.bookmarkView));
       button.title = t(button.dataset.bookmarkView);
     });
+  }
+  let defaultIconSignature;
+  function iconSignature(image) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 16;
+    canvas.getContext('2d').drawImage(image, 0, 0, 16, 16);
+    return canvas.toDataURL();
+  }
+  async function replaceDefaultIcon(event) {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || image.dataset.nativeIconSource !== 'browser') return;
+    const domain = image.dataset.nativeIconDomain;
+    const cached = window.readCachedFavicon?.(domain);
+    if (!cached) return;
+    // Chromium can return its generic globe as a successful local image.
+    if (!defaultIconSignature) {
+      const reference = new Image();
+      const url = new URL(image.src);
+      url.searchParams.set('pageUrl', 'https://browseloom-missing.invalid/');
+      reference.src = url.href;
+      defaultIconSignature = reference.decode().then(() => iconSignature(reference)).catch(() => null);
+    }
+    const signature = await defaultIconSignature;
+    if (!signature || !image.isConnected || image.dataset.nativeIconSource !== 'browser') return;
+    if (iconSignature(image) !== signature) return;
+    image.dataset.nativeIconSource = 'fallback';
+    image.src = cached;
   }
   function itemMarkup(node) {
     const isFolder = node.url === undefined;
@@ -178,7 +211,7 @@
         : folderId !== undefined ? `[data-native-folder="${CSS.escape(folderId)}"]`
         : action ? `[data-native-action="${CSS.escape(action)}"]` : null;
       const replacement = selector && $('bookmarkMain').querySelector(selector);
-      (replacement || $('nativeFolderTitle')).focus({ preventScroll: true });
+      (replacement || $('bookmarkMain')).focus({ preventScroll: true });
     }
   }
   function renderMainContents() {
@@ -186,7 +219,8 @@
     const crumbs = [];
     if (ready) path(state.folderId).forEach(node => crumbs.push(crumbs.length ? '<span aria-hidden="true">/</span>' : '', folderButton(node.id, title(node), `title="${escapeHtml(title(node))}"`)));
     $('nativeBreadcrumbs').innerHTML = crumbs.join('');
-    $('nativeFolderTitle').textContent = state.query ? t('results') : state.folderId ? title(state.index.nodes.get(state.folderId)) : t('all');
+    $('nativeSearchHeading').hidden = !ready || !state.query;
+    $('bookmarkMain').setAttribute('aria-label', state.query ? t('results') : state.folderId ? title(state.index.nodes.get(state.folderId)) : t('all'));
     $('nativeFolderTools').hidden = !ready;
 
     $('nativeStartupMode').value = state.startupMode;
@@ -333,7 +367,7 @@
     dialog.querySelector('input[name="title"]').addEventListener('input', event => event.target.setCustomValidity(''));
     let pending = false;
     dialog.addEventListener('cancel', event => { if (pending) event.preventDefault(); });
-    dialog.addEventListener('close', () => { dialog.remove(); $('nativeFolderTitle').focus(); });
+    dialog.addEventListener('close', () => { dialog.remove(); $('bookmarkMain').focus(); });
     dialog.querySelector('[data-editor-cancel]').onclick = () => { if (!pending) dialog.close(); };
     dialog.querySelector('form').onsubmit = async event => {
       event.preventDefault();
@@ -430,7 +464,7 @@
     }
     dialog.addEventListener('change', updateMoveButton);
     dialog.addEventListener('cancel', event => { if (pending) event.preventDefault(); });
-    dialog.addEventListener('close', () => { dialog.remove(); $('nativeFolderTitle').focus(); });
+    dialog.addEventListener('close', () => { dialog.remove(); $('bookmarkMain').focus(); });
     dialog.addEventListener('click', async event => {
       const action = event.target.closest('[data-choice]')?.dataset.choice;
       if (!action || pending) return;
@@ -707,7 +741,7 @@
     document.addEventListener('contextmenu', event => {
       const id = event.target.closest('[data-native-id]')?.dataset.nativeId || event.target.closest('[data-native-folder]')?.dataset.nativeFolder;
       if (event.target.closest('#bookmarkMain, #bookmarkLibraryNav')) {
-        event.preventDefault(); openContext(id || state.folderId, event.target.closest('button, a') || $('nativeFolderTitle'), event.clientX, event.clientY);
+        event.preventDefault(); openContext(id || state.folderId, event.target.closest('button, a') || $('bookmarkMain'), event.clientX, event.clientY);
       }
     });
     document.addEventListener('keydown', handleKeydown);
@@ -731,6 +765,7 @@
       await refreshLibrary();
       if (event.detail?.folderId) navigate(event.detail.folderId);
     });
+    document.addEventListener('load', replaceDefaultIcon, true);
     document.addEventListener('error', event => {
       const image = event.target;
       if (!(image instanceof HTMLImageElement) || !image.hasAttribute('data-native-favicon')) return;

@@ -1,6 +1,6 @@
 # Privacy Policy for BrowseLoom
 
-Last updated: October 28, 2026
+Last updated December 1, 2026
 
 BrowseLoom is a local-first Chromium extension that replaces the new tab page with a dashboard for organizing open browser tabs and a workspace that displays the current browser’s native bookmarks.
 
@@ -8,7 +8,7 @@ This policy explains what data the extension uses, where it is stored, and what 
 
 ## Single Purpose
 
-BrowseLoom helps users organize, filter, save, restore, and close browser tabs from a local new-tab dashboard and optional side panel. The bookmark workspace reads and searches native browser bookmarks after optional access is granted.
+BrowseLoom helps users organize, filter, save, restore, and close browser tabs from a local new-tab dashboard and optional side panel. After a user grants bookmark access, the Bookmarks workspace displays the browser’s existing folders and links. Creating, editing, moving or deleting an entry in this workspace updates the browser’s bookmarks.
 
 ## Data the Extension Uses
 
@@ -39,13 +39,15 @@ BrowseLoom stores the following data locally on the user's device:
 - selected theme
 - cached favicon images when the user enables external site icons
 - retained legacy bookmark titles, URLs, notes, icons, layout, order, and open counts from earlier versions, available for backup export
-- native bookmark view preferences: layout, display order, startup mode, last folder ID and expanded folder IDs
-- search engine visibility, order, default selection, and user-defined HTTPS search templates
+- bookmark view preferences, including layout, display order, startup mode, last folder, expanded folders, and folder icon appearance
+- the Baidu suggestions preference and any search engine settings or custom search templates retained from earlier versions
 - user-imported wallpaper images, generated thumbnails, focal points, and overlay settings
 
 Saved tabs, preferences, and settings are stored using `chrome.storage.local` and `localStorage`. User wallpaper image data is stored separately in the extension's local IndexedDB database. Wallpaper files are never uploaded by BrowseLoom.
 
 Quick return navigation stores only the dashboard and destination tab/window IDs in `chrome.storage.session`. This data remains in memory, is not persisted to disk, and is cleared when the browser restarts, the extension reloads, or the extension is disabled.
+
+The “Bookmark this page” shortcut briefly stores the active HTTP(S) page’s title and URL in the same session storage. The bookmark workspace consumes the draft and directs the user to the browser’s bookmark star. Using the shortcut alone does not create a bookmark.
 
 ## Data Sharing
 
@@ -64,7 +66,7 @@ BrowseLoom's use of information received from Chrome extension APIs adheres to t
 
 The native bookmark page first requests website icons through the browser’s internal `_favicon` endpoint, using the `favicon` permission. BrowseLoom does not send these icon requests to a third-party icon service. The browser may display its default icon when no website icon is available.
 
-External site icons are optional and disabled by default. If the user explicitly enables **Load site icons via DuckDuckGo** in BrowseLoom's privacy settings, BrowseLoom requests favicons from:
+External site icons are optional and disabled by default. Enabling **Settings → Data & privacy → Fetch website icons** allows BrowseLoom to request icons from DuckDuckGo at the address below.
 
 ```text
 https://icons.duckduckgo.com
@@ -74,15 +76,15 @@ Each request sends the website's domain name to DuckDuckGo so that the matching 
 
 Users can disable external favicon requests again at any time. When disabled, cached favicons may still render, but new domains will not request icons from the external service.
 
-Online search suggestions are optional and disabled by default. If the user explicitly enables **Baidu search suggestions**, BrowseLoom requests suggestions from:
+Online search suggestions are optional and disabled by default. Enabling **Settings → Search → Baidu suggestions** grants access to the suggestions endpoint below.
 
 ```text
 https://suggestion.baidu.com
 ```
 
-Only text typed while the search box is explicitly using a web search engine is sent. BrowseLoom omits credentials and does not send the user's tab list, bookmarks, saved sessions, or page content. Local tab and bookmark filtering never calls this endpoint. Disabling suggestions revokes the optional host permission; web searches continue to work without suggestions.
+After the user switches to web search, BrowseLoom sends the search-box text to Baidu for suggestions. The request omits credentials, tab lists, bookmarks, saved sessions and page content. Local tab and bookmark filtering stays on the device. Turning off Baidu suggestions revokes the optional host permission.
 
-Submitting a web search opens the selected engine's HTTPS search URL. User-defined engines are stored locally as URL templates containing a `%s` query placeholder.
+Submitting a web search passes the query to the browser’s default search provider through `chrome.search.query` and opens the results in a new tab. This works independently of Baidu suggestions. Users can change their default provider in browser settings.
 
 ## Permissions
 
@@ -91,6 +93,7 @@ BrowseLoom requests the following extension permissions:
 | Permission | Purpose |
 | --- | --- |
 | `favicon` | Display browser-provided website icons beside native bookmarks |
+| `search` | Submit an explicit web search to the browser’s default search provider |
 | `tabs` | Read open tabs, focus tabs, close tabs, and create tab groups |
 | `storage` | Store saved tabs, retained legacy bookmarks, import progress, saved sessions, local stats, and local preferences |
 | `tabGroups` | Read, create, update, collapse, and ungroup Chrome Tab Groups |

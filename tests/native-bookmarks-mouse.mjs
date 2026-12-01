@@ -29,8 +29,8 @@ export async function testNativeBookmarksMouse(page) {
   await click(`#bookmarkLibraryNav [data-native-folder="${root.parentId}"]`);
   await page.waitFor(`document.querySelector('[data-native-folder="${root.id}"]')`);
   await click(`[data-native-folder="${root.id}"]`);
-  await page.waitFor(`document.querySelector('#nativeFolderTitle').textContent === 'Mouse acceptance'`);
-  const contextPoint=await point('#nativeFolderTitle');
+  await page.waitFor(`document.querySelector('#nativeBreadcrumbs button:last-child').textContent === 'Mouse acceptance'`);
+  const contextPoint=await point('#nativeBreadcrumbs button:last-child');
   await page.send('Input.dispatchMouseEvent',{type:'mousePressed',...contextPoint,button:'right',clickCount:1});
   await page.send('Input.dispatchMouseEvent',{type:'mouseReleased',...contextPoint,button:'right',clickCount:1});
   await page.waitFor(`document.querySelector('#nativeContextMenu')?.matches(':popover-open')`);

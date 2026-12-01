@@ -145,16 +145,100 @@ body.app-navigation-ready .bookmark-toolbar { min-height: 0; margin-bottom: 0; }
 .native-folder-nav button { min-height: 40px; }
 .native-folder-nav .native-tree-folder { display: flex; align-items: center; gap: 9px; }
 .native-tree-folder svg { width: 19px; height: 19px; flex: none; }
+:root, [data-folder-palette="woodland"] {
+  --folder-root: light-dark(#484e55, #c2c8cf);
+  --folder-first: light-dark(#704e80, #d6b5e4);
+  --folder-second: light-dark(#23644f, #9bd8bb);
+  --folder-third: light-dark(#854c2a, #edbb96);
+}
+:root { --folder-fill: color-mix(in srgb, currentColor 78%, white); }
+[data-folder-palette="coast"] {
+  --folder-first: light-dark(#385387, #a9c7ff);
+  --folder-second: light-dark(#186b71, #8dd7d5);
+  --folder-third: light-dark(#896531, #e8c68e);
+}
+[data-folder-palette="autumn"] {
+  --folder-first: light-dark(#85405d, #eab1c6);
+  --folder-second: light-dark(#99502d, #efb393);
+  --folder-third: light-dark(#746527, #d9cd8a);
+}
+[data-folder-palette="mono"] {
+  --folder-first: var(--folder-root);
+  --folder-second: var(--folder-root);
+  --folder-third: var(--folder-root);
+}
+[data-folder-icon-style="outline"] { --folder-fill: none; }
+[data-color-level="0"] { --folder-color: var(--folder-root); }
+[data-color-level="1"] { --folder-color: var(--folder-first); }
+[data-color-level="2"] { --folder-color: var(--folder-second); }
+[data-color-level="3"] { --folder-color: var(--folder-third); }
+.native-tree-folder svg, .folder-icon-preview svg { fill: var(--folder-fill); }
+.native-tree-folder:not([aria-current="page"]) svg, .folder-icon-preview svg { color: var(--folder-color); }
+.folder-icon-defs { position: absolute; }
+.folder-appearance-heading, .folder-style-picker, .folder-icon-preview {
+  display: flex;
+  align-items: center;
+}
+.folder-appearance-heading { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.folder-style-picker {
+  padding: 3px;
+  gap: 3px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+}
+.folder-palette-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr));
+  gap: 6px;
+}
+.folder-appearance label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--muted);
+  font: 600 12px/1.3 var(--font-sans);
+  cursor: pointer;
+}
+.folder-appearance input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.folder-style-picker label { min-height: 30px; padding: 0 10px; }
+.folder-style-picker svg, .folder-icon-preview svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.folder-sample-outline { fill: none; }
+.folder-sample-solid { fill: currentColor; }
+.folder-palette-picker label {
+  flex-direction: column;
+  padding: 9px 4px 7px;
+  border-color: var(--hairline);
+  background: color-mix(in srgb, var(--surface-soft) 72%, transparent);
+}
+.folder-icon-preview { gap: 3px; }
+.folder-appearance label:hover { background: color-mix(in srgb, var(--accent-slate) 8%, var(--card-bg)); }
+.folder-appearance label:has(:checked) {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent-amber) 54%, var(--warm-gray));
+  background: color-mix(in srgb, var(--accent-amber) 12%, var(--card-bg));
+}
+.folder-appearance label:has(:focus-visible) { outline: 2px solid var(--accent-slate); outline-offset: 2px; }
 .native-tree-folder > span:first-of-type { overflow: hidden; text-overflow: ellipsis; }
 .native-tree-folder .native-tree-count { margin-left: auto; color: var(--native-secondary); font-size: 12px; }
-.native-panel-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.native-breadcrumbs { min-width: 0; color: var(--native-secondary); }
+.native-panel-topline { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 12px; }
+.native-breadcrumbs { flex: 1 1 auto; min-width: 0; color: var(--native-secondary); }
 .native-management { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .native-management button { border: 0; background: transparent; padding: 8px; border-radius: 7px; font-size: 12px; }
 .native-content-heading { margin: 22px 0 18px; }
 .native-content-heading h1 { font-size: 28px; letter-spacing: -.02em; }
 .native-content-heading > span { color: var(--native-secondary); }
-.native-folder-tools { margin-bottom: 22px; }
+.native-panel-topline .native-folder-tools { margin: 0; }
+.native-content-heading[hidden] { display: none; }
 .native-folder-tools > button, .native-main select { background: var(--glass-surface); border-color: var(--glass-line-soft); }
 .native-folder-tools .bookmark-view-toggle { background: var(--glass-surface); }
 .native-folder-tools .bookmark-view-toggle button[aria-pressed="true"] { background: var(--native-selection); }
@@ -177,7 +261,6 @@ body.app-navigation-ready .bookmark-toolbar { min-height: 0; margin-bottom: 0; }
 .native-legacy #nativeUpgrade { margin: 10px 0; }
 @media (hover: none) { .native-main .native-copy { opacity: 1; } }
 @media (max-width: 1000px) {
-  .native-panel-topline { align-items: flex-start; flex-direction: column; gap: 4px; }
   .native-folder-strip { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -193,14 +276,9 @@ body.app-navigation-ready .bookmark-toolbar { min-height: 0; margin-bottom: 0; }
   .native-main .native-copy { opacity: 1; }
 }
 
-.native-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 20px 0 24px; flex-wrap: wrap; }
-.native-heading-row .native-content-heading { margin: 0; }
-.native-heading-row .native-folder-tools { margin: 0; }
 .native-folder-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .native-folder-strip .native-item-label strong { font-size: 14px; }
 @media (max-width: 1180px) {
-  .native-heading-row { align-items: flex-start; flex-direction: column; gap: 16px; }
-  .native-heading-row .native-folder-tools { width: 100%; }
   .native-folder-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -242,7 +320,7 @@ body.app-navigation-ready .bookmark-toolbar { min-height: 0; margin-bottom: 0; }
   .native-shell.bookmark-shell { flex: 1; min-height: 0; align-items: stretch; }
   .native-sidebar.bookmark-library-panel { position: static; height: auto; min-height: 0; max-height: none; }
   .native-main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-  .native-panel-topline, .native-heading-row, .native-readonly, .native-more { flex-shrink: 0; }
+  .native-panel-topline, .native-content-heading, .native-readonly, .native-more { flex-shrink: 0; }
   .native-list, .native-grid { min-height: 0; overflow-y: auto; padding-right: 5px; }
   .native-readonly { margin-top: auto; padding-top: 16px; }
   .native-status { flex: none; width: 100%; }
