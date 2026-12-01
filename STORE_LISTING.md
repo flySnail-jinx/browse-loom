@@ -115,6 +115,6 @@ Under **Settings → Data & privacy**, enabling **Fetch website icons** sends si
 | --- | --- |
 | Homepage | [GitHub repository](https://github.com/flySnail-jinx/browse-loom) |
 | Support | [Issue tracker](https://github.com/flySnail-jinx/browse-loom/issues) |
-| Privacy policy | [Published policy](https://github.com/flySnail-jinx/browse-loom/blob/main/PRIVACY.md) |
+| Privacy policy | [Published policy](https://raw.githubusercontent.com/flySnail-jinx/browse-loom/main/PRIVACY.md) |
 
 Before a package update, run `npm run validate` to rebuild the Chrome and Edge ZIPs and verify their packaged files against source. Select the Chrome ZIP for this listing and smoke-test the packaged extension. Its root includes the manifest, both locale directories and the license notices. [License](./LICENSE) · [Upstream attribution](./NOTICE)
